@@ -1,0 +1,16 @@
+# Página web de Tower Engine
+
+Sitio estático: no hay que compilar nada. GitHub Pages publica esta carpeta tal como está.
+
+## Qué va y qué no
+
+La página muestra lo que el motor permite hacer. No van los números de un juego en particular, como la vida, el daño o las resistencias de un monstruo: esos los elige quien usa el motor. Vale también para los PDF.
+
+## Cómo actualizarla
+
+- **Versión nueva:** en `contenido.js`, agregá un bloque arriba de todo en `VERSIONES`.
+- **Imagen nueva en la galería:** guardá en `img/` dos archivos, `nombre.webp` (1280 px de ancho o más) y `nombre_mini.webp` (640 x 360), y sumá una línea en `GALERIA`.
+- **Documentos:** los PDF van en `documentos/`. Al cambiarlos, actualizá sus enlaces en `index.html`.
+- **Sin descargas por ahora:** el instalador no va en este repositorio, porque todo lo que se sube queda público, también en el historial.
+
+Después, en GitHub Desktop: "Commit" y "Push origin". La página se actualiza en unos minutos.

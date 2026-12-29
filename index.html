@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tower Engine</title>
+<meta name="claude:search" content="Sitio de presentación de Tower Engine, un motor para juegos de rol de acción isométricos. Muestra qué permite hacer el motor, personajes animados, galería de capturas, notas de versiones y guía. Estética gótica de piedra oscura, marcos dorados y rojo sangre.">
+<meta name="description" content="Tower Engine: editor de mapas y motor para juegos de rol de acción isométricos, en un mismo programa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" as="image" href="img/portada.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="34" height="34">Tower Engine</a>
+  <nav aria-label="Secciones">
+    <a href="#motor">Motor</a><a href="#combate">Combate</a><a href="#galeria">Galería</a><a href="#versiones">Versiones</a><a href="#guia">Guía</a>
+  </nav>
+  <div id="experiencia" aria-hidden="true"><i></i></div>
+</header>
+
+<main>
+<section id="inicio">
+  <img src="img/portada.webp" alt="El Rey esqueleto, con capa roja y dos espadas de cristal, frente al héroe en un patio en ruinas">
+  <div>
+    <h1>Tower Engine</h1>
+    <p>Un motor para crear juegos de rol de acción con vista isométrica. Dibujás los mapas, definís las reglas y probás tu juego en el mismo programa.</p>
+    <div class="botones"><a class="boton vivo" href="#motor">Qué permite hacer</a><a class="boton" href="#galeria">Ver la galería</a></div>
+  </div>
+</section>
+
+<section id="motor" class="piedra">
+  <div class="par ancho">
+    <div>
+      <h2>El editor y el juego son el mismo programa</h2>
+      <p>Pintás pisos, colocás objetos y personajes, y marcás por dónde no se puede pasar. El motor mezcla los bordes del suelo para que no se note la cuadrícula. Con «Probar» entrás al mapa en el momento.</p>
+      <ul>
+        <li>Paleta con pestañas y buscador, y deshacer</li>
+        <li>Piezas para armar una vez y repetir en cualquier mapa</li>
+        <li>Diálogos, comercio y rutinas para cada personaje</li>
+      </ul>
+    </div>
+    <img class="casilla" src="img/editor.webp" alt="El editor con un campamento a medio armar y las casillas bloqueadas en rojo" width="1440" height="810" loading="lazy">
+  </div>
+</section>
+
+<section id="reglas">
+  <div class="ancho">
+    <h2>Las reglas las definís vos</h2>
+    <p>La base de datos del editor guarda los números de tu juego. Los cambiás en una ventana, sin programar, y valen para todos los mapas. El motor trae valores de muestra y siempre podés volver a ellos.</p>
+    <div class="tres">
+      <article>
+        <img class="casilla" src="img/base_de_datos.webp" alt="La solapa Monstruos, con la ficha de una raza" width="1130" height="636" loading="lazy">
+        <h3>Monstruos</h3>
+        <ul>
+          <li>Razas, con sus atributos y cuánto crecen por nivel</li>
+          <li>Rangos, con su color, su fuerza y su botín</li>
+          <li>Tipos propios: resistencias, auras, lacayos y tinte</li>
+        </ul>
+      </article>
+      <article>
+        <img class="casilla" src="img/tiers.webp" alt="La solapa Ítems, con la ficha de un tier de armas" width="1152" height="648" loading="lazy">
+        <h3>Ítems</h3>
+        <ul>
+          <li>Tipos de arma, de escudo y de vestimenta</li>
+          <li>Rarezas y tiers, y qué mejora cada uno</li>
+          <li>Únicos con efecto especial, y quién los suelta</li>
+        </ul>
+      </article>
+      <article>
+        <img class="casilla" src="img/npcs.webp" alt="La solapa NPCs, con la ficha de un guardia" width="1130" height="636" loading="lazy">
+        <h3>NPCs</h3>
+        <ul>
+          <li>Si pasean, hasta dónde y a quién miran</li>
+          <li>Qué venden y a qué precios comercian</li>
+          <li>Si defienden un puesto, y con qué fuerza</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="piedra">
+  <div class="par ancho vuelta">
+    <div>
+      <h2>Con tus propios dibujos y sonidos</h2>
+      <p>Un paquete es una carpeta con tus recursos. El motor crea las plantillas, los carga sin cerrar el programa y, si un archivo está mal, dice cuál es y cómo se corrige.</p>
+      <ul>
+        <li>Pisos, objetos, personajes, monstruos, ítems y sonidos</li>
+        <li>Una sola imagen alcanza para empezar</li>
+        <li>Trae un paquete de ejemplo: es el de la captura</li>
+      </ul>
+    </div>
+    <img class="casilla" src="img/bosque_helado.webp" alt="Un bosque nevado hecho con un paquete de recursos" width="1280" height="720" loading="lazy">
+  </div>
+</section>
+
+<section id="mundos">
+  <div class="ancho">
+    <h2>Mapas hechos a mano o generados</h2>
+    <p>Elegís el entorno, cuánta naturaleza y cuántos monstruos, y el motor arma un mapa distinto cada vez. Las regiones los unen entre sí, y una caverna, una torre o un portal pueden ser la puerta. Cada mapa tiene su clima: despejado, lluvia, niebla o nieve.</p>
+  </div>
+  <div class="tiras">
+    <figure><img src="img/desierto.webp" alt="Palmeras y un oasis entre la arena" loading="lazy"><figcaption>Desierto</figcaption></figure>
+    <figure><img src="img/bosque.webp" alt="Árboles secos y maleza" loading="lazy"><figcaption>Bosque</figcaption></figure>
+    <figure><img src="img/selva.webp" alt="Agua, helechos y plantas de hojas anchas" loading="lazy"><figcaption>Selva</figcaption></figure>
+    <figure><img src="img/calabozo.webp" alt="Pasillos de piedra con antorchas" loading="lazy"><figcaption>Calabozo</figcaption></figure>
+  </div>
+</section>
+
+<section id="combate" class="piedra">
+  <div class="ancho">
+    <h2>Un sistema de combate listo para usar</h2>
+    <p>Pelea cuerpo a cuerpo y a distancia, con proyectiles que viajan y chocan con los muros. Hay bloqueo con escudo, auras, desgaste del equipo, botín y experiencia. El daño puede ser físico, de fuego, de hielo o de rayo, y cada uno tiene su color, su destello y su sonido.</p>
+    <div class="golpes">
+      <figure><img class="casilla" src="img/golpe_fuego.webp" alt="Un golpe de fuego, con el número en rojo" width="430" height="280" loading="lazy"><figcaption class="fuego">Fuego</figcaption></figure>
+      <figure><img class="casilla" src="img/golpe_hielo.webp" alt="Un golpe de hielo, con el número en azul" width="430" height="280" loading="lazy"><figcaption class="hielo">Hielo</figcaption></figure>
+      <figure><img class="casilla" src="img/golpe_rayo.webp" alt="Un golpe de rayo, con el número en amarillo" width="430" height="280" loading="lazy"><figcaption class="rayo">Rayo</figcaption></figure>
+    </div>
+  </div>
+  <div class="par ancho vuelta">
+    <div>
+      <h2>El equipo se ve puesto</h2>
+      <p>Cada prenda y cada arma es una capa que se dibuja sobre el cuerpo en todas las animaciones. Sumar un ítem no obliga a rehacer al héroe.</p>
+      <ul>
+        <li>Inventario por casilleros, ranuras de equipo y alijo</li>
+        <li>Atributos, niveles y puntos para repartir</li>
+        <li>Comercio y reparación con los NPC</li>
+      </ul>
+    </div>
+    <img class="casilla" src="img/inventario.webp" alt="Las ventanas de Héroe e Inventario abiertas sobre el juego" width="1440" height="810" loading="lazy">
+  </div>
+  <div class="par ancho">
+    <div>
+      <h2>Multijugador incluido</h2>
+      <p>Hasta cuatro personas en la misma partida. Una la crea y las demás entran con su dirección, por red local o por internet. El mapa les llega por la red y todas viajan juntas de una región a otra.</p>
+      <ul>
+        <li>La computadora que crea la partida decide todo lo que pasa</li>
+        <li>Quien se desconecta puede volver y recuperar a su héroe</li>
+      </ul>
+    </div>
+    <img class="casilla" src="img/dos_jugadores.webp" alt="Una partida con dos héroes en el mismo mapa" width="1280" height="720" loading="lazy">
+  </div>
+</section>
+
+<section id="personajes">
+  <div class="ancho">
+    <h2>Personajes animados en ocho direcciones</h2>
+    <p>Cada personaje es una hoja de imágenes: el motor la anima, la gira y le dibuja la sombra. Estos vienen de muestra, y los tuyos se cargan igual. Tocá uno para girarlo.</p>
+    <div id="fila"></div>
+  </div>
+</section>
+
+<section id="galeria" class="piedra">
+  <div class="ancho">
+    <h2>Galería</h2>
+    <div id="fotos"></div>
+  </div>
+</section>
+
+<section id="versiones">
+  <div class="ancho">
+    <h2>Versiones y notas de actualización</h2>
+    <div id="notas"></div>
+  </div>
+</section>
+
+<section id="guia">
+  <div class="ancho">
+    <div>
+      <h2>Guía y documentos</h2>
+      <p>La guía básica enseña a crear un mapa desde cero, jugarlo, editar la base de datos y sumar recursos propios.</p>
+      <p>Tower Engine sigue en desarrollo y todavía no se puede descargar.</p>
+      <div class="botones"><a class="boton vivo" href="documentos/TowerEngine-0.3-Guia-basica.pdf">Guía básica (PDF)</a><a class="boton" href="documentos/TowerEngine-0.3-Notas-de-la-version.pdf">Notas de la 0.3 (PDF)</a></div>
+    </div>
+    <table>
+      <caption>Controles al probar un mapa</caption>
+      <tbody>
+        <tr><th scope="row">Clic</th><td>Caminar, hablar, atacar o levantar</td></tr>
+        <tr><th scope="row">Shift + clic</th><td>Disparar sin moverse</td></tr>
+        <tr><th scope="row">1 y 2</th><td>Poción de vida y de maná</td></tr>
+        <tr><th scope="row">I</th><td>Inventario</td></tr>
+        <tr><th scope="row">C</th><td>Héroe</td></tr>
+        <tr><th scope="row">M</th><td>Sonido</td></tr>
+        <tr><th scope="row">Esc</th><td>Menú</td></tr>
+        <tr><th scope="row">F11</th><td>Pantalla completa</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="piedra"><div class="ancho">
+  <p>Tower Engine está hecho en C++20 con SDL3.</p>
+  <p>La letra Cripta deriva de Cinzel, con <a href="letras/LICENCIA_Cinzel_OFL.txt">licencia SIL OFL</a>. Pasos e impactos: grabaciones CC0 de <a href="https://kenney.nl">Kenney</a>. Lluvia: grabación CC0 de <a href="https://opengameart.org">OpenGameArt</a>.</p>
+</div></footer>
+
+<dialog id="visor" aria-label="Captura ampliada">
+  <img alt=""><p></p>
+  <div><button class="boton" id="antes" type="button">Anterior</button><button class="boton" id="despues" type="button">Siguiente</button><button class="boton vivo" id="cerrar" type="button">Cerrar</button></div>
+</dialog>
+<script src="contenido.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
