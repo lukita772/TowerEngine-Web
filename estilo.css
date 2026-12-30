@@ -88,7 +88,7 @@ figure{margin:0}
 
 #guia{background:var(--sangre)}
 #guia .ancho{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
-#guia .botones{margin-top:22px}
+#guia .botones,#apoyar .botones{margin-top:22px}
 #estado{font-size:21px;color:var(--vainilla)}
 table{width:100%;border-collapse:collapse;background:var(--negro);border:1px solid var(--bronce)}
 caption{font:22px "Cripta Titulo",serif;color:var(--vainilla);text-align:left;padding-bottom:10px}
