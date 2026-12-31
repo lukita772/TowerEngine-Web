@@ -4,6 +4,50 @@
 // La más nueva va primero. "fecha" es texto libre.
 const VERSIONES = [
   {
+    nombre: "Versión 0.4",
+    fecha: "30 de diciembre de 2026. El programa pasa a llamarse Tower Engine.",
+    grupos: [
+      ["Mapas", [
+        "Clima con intensidad, brillo, respawn, música y tamaño propios de cada mapa.",
+        "Entornos en penumbra, con luz alrededor de cada personaje.",
+        "Capilla abandonada, rejas góticas y agua animada que no se puede pisar.",
+        "Fundido a negro, con el nombre del mapa, al pasar de uno a otro.",
+      ]],
+      ["Ítems", [
+        "Calidad: cada ítem cae en alguna parte del rango de su tipo.",
+        "Requisitos de fuerza y destreza.",
+        "Hueso, un material nuevo con sus cinco prendas.",
+        "Se equipan con el clic derecho y se pueden tirar al suelo.",
+      ]],
+      ["Combate", [
+        "Estados: congelado, electrificado y sangrado.",
+        "Un golpe fuerte puede paralizar, con su propia animación.",
+        "Flechas de fuego, de hielo y de rayo.",
+      ]],
+      ["Héroe", [
+        "Camina en línea recta a cualquier ángulo.",
+        "Gira en 16 direcciones, con todas sus prendas.",
+      ]],
+      ["Base de datos", [
+        "Razas, rangos, tiers y materiales que se pueden agregar.",
+        "Los tiers que suelta un monstruo dependen de su nivel.",
+      ]],
+      ["NPC", [
+        "Cualquiera puede curar al héroe.",
+        "Los comerciantes eligen qué tiers venden y cada cuánto renuevan.",
+      ]],
+      ["Rendimiento", [
+        "En modo ventana ya no se pierden cuadros.",
+        "La ropa, los íconos y la música se leen sin frenar el juego.",
+      ]],
+      ["A tener en cuenta", [
+        "El héroe todavía no se guarda en el disco.",
+        "Lo nuevo no se probó en una partida real entre dos computadoras.",
+        "Los mapas anteriores abren en la 0.4, pero no al revés.",
+      ]],
+    ],
+  },
+  {
     nombre: "Versión 0.3",
     fecha: "28 de diciembre de 2026",
     grupos: [
@@ -95,20 +139,27 @@ const VERSIONES = [
 // Cada imagen son dos archivos en img/: nombre.webp (1280 px de ancho o más) y nombre_mini.webp (640 x 360).
 const GALERIA = [
   ["campamento", "Un campamento armado en el editor"],
+  ["capilla", "Una capilla abandonada, con su reja y un lago"],
   ["nieve", "El mismo motor con clima de nieve"],
   ["editor", "Un mapa a medio armar en el editor"],
   ["paleta", "La paleta, filtrada por el buscador"],
   ["razas", "Base de datos: una raza y cómo crece por nivel"],
   ["tiers", "Base de datos: un tier de armas"],
+  ["materiales", "Base de datos: los materiales de la vestimenta"],
   ["items_unicos", "Base de datos: un ítem único y su descripción"],
   ["npcs", "Base de datos: el comportamiento de un NPC"],
   ["recursos", "Los recursos propios, con los errores explicados"],
-  ["mapa_nuevo", "La ventana que genera un mapa nuevo"],
+  ["mapa_nuevo", "Un mapa nuevo, con su clima, su brillo y su respawn"],
+  ["musica", "La música de un mapa, con temas propios"],
   ["region", "Una región que lleva a otro mapa"],
   ["multijugador", "Crear una partida o unirse"],
   ["caverna", "Una entrada a otro mapa, con su cartel"],
   ["portal", "Un portal, con color a elección"],
   ["arco", "Ataque a distancia"],
+  ["flechas", "Flechas de fuego, de hielo y de rayo"],
+  ["estados", "Sin estados, congelado, electrificado y sangrando"],
+  ["cura", "Un personaje que cura al héroe"],
+  ["direcciones", "Las dieciséis direcciones del héroe"],
   ["rey_esqueleto", "Un jefe con sus lacayos"],
   ["cofre", "Un cofre recién abierto, con el botín en el piso"],
   ["fogatas", "Fuegos con luz propia"],
