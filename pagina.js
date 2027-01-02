@@ -32,37 +32,71 @@
     $("fila").append(boton);
   }
 
-  // Galería y visor
+  // Deja el elegido en el medio de su tira.
+  const centrar = (tira, elegido) => { tira.scrollLeft = elegido.offsetLeft - (tira.clientWidth - elegido.offsetWidth) / 2; };
+
+  // Galería: se ve una captura por vez. Al tocarla se amplía en el visor, que pasa las mismas capturas.
   const visor = $("visor");
+  const grande = document.querySelector("#foto button");
+  const miniaturas = [];
   let actual = 0;
+  const poner = (foto, i) => {
+    const [archivo, ...par] = GALERIA[i];
+    foto.src = `img/${archivo}.webp`;
+    foto.alt = t(par);
+  };
   const mostrar = (i) => {
     actual = (i + GALERIA.length) % GALERIA.length;
-    const [archivo, ...par] = GALERIA[actual];
-    const texto = t(par);
-    const foto = visor.querySelector("img");
-    foto.src = `img/${archivo}.webp`;
-    foto.alt = texto;
-    visor.querySelector("p").textContent = texto;
+    const texto = t(GALERIA[actual].slice(1));
+    poner(grande.firstChild, actual);
+    document.querySelector("#foto span").textContent = texto;
+    document.querySelector("#foto b").textContent = `${actual + 1} / ${GALERIA.length}`;
+    miniaturas.forEach((m, n) => m.setAttribute("aria-pressed", n === actual));
+    centrar($("fotos"), miniaturas[actual]);
+    if (visor.open) ampliar();
+  };
+  const ampliar = () => {
+    poner(visor.querySelector("img"), actual);
+    visor.querySelector("p").textContent = t(GALERIA[actual].slice(1));
     if (!visor.open) visor.showModal();
+  };
+  const pasar = (paso) => {
+    mostrar(actual + paso);
+    poner(new Image(), (actual + paso + GALERIA.length) % GALERIA.length); // la que sigue, para que no haya espera
   };
   GALERIA.forEach(([archivo, ...par], i) => {
     const boton = crear("button");
     boton.type = "button";
-    const foto = crear("img");
-    foto.loading = "lazy";
-    traducir(foto, par, "alt");
-    foto.src = `img/${archivo}${i < 2 ? "" : "_mini"}.webp`;
-    boton.append(foto);
+    const mini = crear("img");
+    mini.loading = "lazy";
+    traducir(mini, par, "alt");
+    mini.src = `img/${archivo}_mini.webp`;
+    boton.append(mini);
     boton.onclick = () => mostrar(i);
+    miniaturas.push(boton);
     $("fotos").append(boton);
   });
-  $("antes").onclick = () => mostrar(actual - 1);
-  $("despues").onclick = () => mostrar(actual + 1);
+  grande.onclick = ampliar;
+  traducir(grande, ["Ampliar", "Enlarge"], "title");
+  traducir($("fotoAnterior"), ["Imagen anterior", "Previous image"], "ariaLabel");
+  traducir($("fotoPosterior"), ["Imagen siguiente", "Next image"], "ariaLabel");
+  $("fotoAnterior").onclick = $("antes").onclick = () => pasar(-1);
+  $("fotoPosterior").onclick = $("despues").onclick = () => pasar(1);
+  // En el celular también se pasa deslizando el dedo.
+  let toque = null;
+  grande.addEventListener("touchstart", (e) => { toque = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  grande.addEventListener("touchend", (e) => {
+    if (!toque) return;
+    const x = e.changedTouches[0].clientX - toque.clientX;
+    const y = e.changedTouches[0].clientY - toque.clientY;
+    if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) pasar(x < 0 ? 1 : -1);
+  });
+  alCambiar.push(() => mostrar(actual));
   $("cerrar").onclick = () => visor.close();
   visor.onclick = (e) => { if (e.target === visor) visor.close(); };
   visor.onkeydown = (e) => {
-    if (e.key === "ArrowLeft") mostrar(actual - 1);
-    if (e.key === "ArrowRight") mostrar(actual + 1);
+    if (e.key === "ArrowLeft") pasar(-1);
+    if (e.key === "ArrowRight") pasar(1);
   };
 
   // Versiones: se ve una por vez, y la tira va de la más vieja a la más nueva.
@@ -96,8 +130,7 @@
     });
     $("anterior").disabled = version === 0;
     $("posterior").disabled = version === ventanas.length - 1;
-    const elegido = ventanas[version][1];
-    $("tira").scrollLeft = elegido.offsetLeft - ($("tira").clientWidth - elegido.offsetWidth) / 2;
+    centrar($("tira"), ventanas[version][1]);
   };
   $("anterior").onclick = () => verVersion(version - 1);
   $("posterior").onclick = () => verVersion(version + 1);
