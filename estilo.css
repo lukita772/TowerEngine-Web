@@ -59,12 +59,18 @@ figure{margin:0}
 .fuego{color:var(--fuego)}.hielo{color:var(--hielo)}.rayo{color:var(--rayo)}
 
 #personajes{background:var(--sangre)}
-#fila{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:34px 22px;margin-top:40px;--z:1.35}
-#fila button{all:unset;cursor:pointer;display:grid;justify-items:center;min-width:92px;text-align:center}
-#fila button:focus-visible{outline:2px solid var(--vainilla)}
-#fila i{display:block;filter:drop-shadow(0 6px 5px #0009);animation:espera 1.33s steps(8) infinite}
+#fila button{all:unset;cursor:pointer;flex:none;width:74px;height:74px;box-sizing:border-box;display:grid;place-items:center;border:2px solid var(--borde);background:#1d0605;opacity:.65}
+#fila button:hover,#fila [aria-pressed=true]{opacity:1}
+#fila [aria-pressed=true]{border-color:var(--vainilla)}
+#fila button:focus-visible{outline:2px solid var(--vainilla);outline-offset:-4px}
+#personaje{--alto:250;max-width:640px;margin:22px auto 0}
+#personaje button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;height:calc(var(--alto)*1px + 68px);display:grid;place-items:center;border:14px solid transparent;border-image:url(img/marco_casilla.png) 14 / 14px round;background:radial-gradient(#4a4844,#1b1a1a 72%) border-box;touch-action:pan-y pinch-zoom}
+#personaje button:focus-visible{outline:2px solid var(--vainilla)}
+#personaje i{display:block;filter:drop-shadow(0 6px 5px #0009);animation:espera 1.33s steps(8) infinite}
 @keyframes espera{to{background-position-x:calc(var(--w)*var(--z)*-8)}}
-#fila b{font:18px/1.15 Cripta,serif;color:var(--vainilla);margin-top:12px;font-weight:400}
+#personaje p{display:flex;justify-content:space-between;max-width:none;margin:12px 0 0}
+#personaje b{font:24px/1.15 Cripta,serif;color:var(--vainilla)}
+#personaje span{font:17px/1.7 Cripta,serif}
 
 /* Las tres solapas de la base de datos */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
@@ -105,14 +111,8 @@ figure{margin:0}
 #notas h4{font:19px Cripta,serif;color:var(--hielo);margin:0 0 6px}
 #notas li{font-size:17px;line-height:1.45}
 
-#guia{background:var(--sangre)}
-#guia .ancho{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
-#guia .botones,#apoyar .botones{margin-top:22px}
-#estado{font-size:21px;color:var(--vainilla)}
-table{width:100%;border-collapse:collapse;background:var(--negro);border:1px solid var(--bronce)}
-caption{font:22px "Cripta Titulo",serif;color:var(--vainilla);text-align:left;padding-bottom:10px}
-th,td{text-align:left;padding:9px 16px;border-top:1px solid #3a3834}
-th{font:17px Cripta,serif;color:var(--vainilla);white-space:nowrap;width:1%}
+#apoyar .botones{margin-top:22px}
+#preguntas{background:var(--sangre)}
 #preguntas .ancho{max-width:900px}
 details{border-top:1px solid var(--bronce)}
 details:last-of-type{border-bottom:1px solid var(--bronce)}
@@ -127,7 +127,6 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
 
 @media(max-width:1000px){
   .tres{grid-template-columns:minmax(0,1fr);max-width:640px}
-  #fila{--z:1.15;justify-content:space-evenly}
 }
 @media(max-width:1020px){
   header{flex-wrap:wrap;padding-inline:14px;gap:6px}nav{order:1}.marca{font-size:20px}
@@ -145,5 +144,5 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
   #inicio p{margin:10px 0 18px}
   #notas article{border-width:30px;border-image-width:44px}.grupos{columns:1}.pasar,.tira{gap:6px}.pasar .boton{min-width:44px;padding-inline:11px}
 }
-@media(max-width:520px){#fotos button{width:80px;height:48px}#foto button{border-width:8px;border-image-width:8px}#cerrar{margin-left:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fila i{animation:none}}
+@media(max-width:520px){#personaje{--alto:220}#fotos button{width:80px;height:48px}#foto button{border-width:8px;border-image-width:8px}#cerrar{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#personaje i{animation:none}}

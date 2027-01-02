@@ -17,23 +17,60 @@
   for (const e of document.querySelectorAll("[data-en]")) traducir(e, [e.innerHTML, e.dataset.en], "innerHTML");
   for (const e of document.querySelectorAll("[data-en-alt]")) traducir(e, [e.alt, e.dataset.enAlt], "alt");
 
-  // Personajes: cada hoja tiene una dirección por fila, y cada clic pasa a la siguiente.
-  for (const p of PERSONAJES) {
+  // Lo que comparten las tiras de personajes, galería y versiones: el elegido queda marcado y en el medio.
+  const marcar = (tira, botones, lugar) => {
+    botones.forEach((b, n) => b.setAttribute("aria-pressed", n === lugar));
+    tira.scrollLeft = botones[lugar].offsetLeft - (tira.clientWidth - botones[lugar].offsetWidth) / 2;
+  };
+  // En el celular también se pasa deslizando el dedo.
+  const deslizar = (e, pasar) => {
+    let toque = null;
+    e.addEventListener("touchstart", (s) => { toque = s.touches.length === 1 ? s.touches[0] : null; }, { passive: true });
+    e.addEventListener("touchend", (s) => {
+      if (!toque) return;
+      const x = s.changedTouches[0].clientX - toque.clientX;
+      const y = s.changedTouches[0].clientY - toque.clientY;
+      if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) pasar(x < 0 ? 1 : -1);
+    });
+  };
+
+  // Personajes: se ve uno por vez. Cada hoja tiene una dirección por fila, y cada clic pasa a la siguiente.
+  const dibujar = (p, escala) => {
+    const dibujo = crear("i");
+    dibujo.style.cssText = `--z:${escala};--w:${p.ancho}px;width:calc(var(--w)*var(--z));height:calc(${p.alto}px*var(--z));background-image:url(img/e_${p.id}.webp);background-size:800% 800%`;
+    dibujo.girar = (fila) => { dibujo.style.backgroundPositionY = `calc(${-fila * p.alto}px*var(--z))`; };
+    dibujo.girar(p.mira || 0);
+    return dibujo;
+  };
+  const escenario = document.querySelector("#personaje button");
+  let personaje = 0;
+  let direccion = 0;
+  const verPersonaje = (i) => {
+    personaje = (i + PERSONAJES.length) % PERSONAJES.length;
+    const p = PERSONAJES[personaje];
+    direccion = p.mira || 0;
+    escenario.replaceChildren(dibujar(p, `min(2.5, var(--alto) / ${p.alto})`));
+    document.querySelector("#personaje b").textContent = t(p.nombre);
+    document.querySelector("#personaje span").textContent = `${personaje + 1} / ${PERSONAJES.length}`;
+    marcar($("fila"), retratos, personaje);
+  };
+  const retratos = PERSONAJES.map((p, i) => {
     const boton = crear("button");
     boton.type = "button";
-    traducir(boton, ["Girar", "Turn"], "title");
-    const dibujo = crear("i");
-    dibujo.style.cssText = `--w:${p.ancho}px;width:calc(var(--w)*var(--z));height:calc(${p.alto}px*var(--z));background-image:url(img/e_${p.id}.webp);background-size:800% 800%`;
-    let fila = p.mira || 0;
-    const girar = () => { dibujo.style.backgroundPositionY = `calc(${-fila * p.alto}px*var(--z))`; };
-    girar();
-    boton.onclick = () => { fila = (fila + 1) % 8; girar(); };
-    boton.append(dibujo, traducir(crear("b"), p.nombre));
-    $("fila").append(boton);
-  }
-
-  // Deja el elegido en el medio de su tira.
-  const centrar = (tira, elegido) => { tira.scrollLeft = elegido.offsetLeft - (tira.clientWidth - elegido.offsetWidth) / 2; };
+    traducir(boton, p.nombre, "title");
+    boton.append(dibujar(p, Math.min(60 / p.alto, 66 / p.ancho)));
+    boton.onclick = () => verPersonaje(i);
+    return boton;
+  });
+  $("fila").append(...retratos);
+  escenario.onclick = () => { direccion = (direccion + 1) % 8; escenario.firstChild.girar(direccion); };
+  traducir(escenario, ["Girar", "Turn"], "title");
+  traducir($("personajeAnterior"), ["Personaje anterior", "Previous character"], "ariaLabel");
+  traducir($("personajePosterior"), ["Personaje siguiente", "Next character"], "ariaLabel");
+  $("personajeAnterior").onclick = () => verPersonaje(personaje - 1);
+  $("personajePosterior").onclick = () => verPersonaje(personaje + 1);
+  deslizar(escenario, (paso) => verPersonaje(personaje + paso));
+  alCambiar.push(() => verPersonaje(personaje));
 
   // Galería: se ve una captura por vez. Al tocarla se amplía en el visor, que pasa las mismas capturas.
   const visor = $("visor");
@@ -51,8 +88,7 @@
     poner(grande.firstChild, actual);
     document.querySelector("#foto span").textContent = texto;
     document.querySelector("#foto b").textContent = `${actual + 1} / ${GALERIA.length}`;
-    miniaturas.forEach((m, n) => m.setAttribute("aria-pressed", n === actual));
-    centrar($("fotos"), miniaturas[actual]);
+    marcar($("fotos"), miniaturas, actual);
     if (visor.open) ampliar();
   };
   const ampliar = () => {
@@ -82,15 +118,7 @@
   traducir($("fotoPosterior"), ["Imagen siguiente", "Next image"], "ariaLabel");
   $("fotoAnterior").onclick = $("antes").onclick = () => pasar(-1);
   $("fotoPosterior").onclick = $("despues").onclick = () => pasar(1);
-  // En el celular también se pasa deslizando el dedo.
-  let toque = null;
-  grande.addEventListener("touchstart", (e) => { toque = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
-  grande.addEventListener("touchend", (e) => {
-    if (!toque) return;
-    const x = e.changedTouches[0].clientX - toque.clientX;
-    const y = e.changedTouches[0].clientY - toque.clientY;
-    if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) pasar(x < 0 ? 1 : -1);
-  });
+  deslizar(grande, pasar);
   alCambiar.push(() => mostrar(actual));
   $("cerrar").onclick = () => visor.close();
   visor.onclick = (e) => { if (e.target === visor) visor.close(); };
@@ -124,13 +152,10 @@
   let version = ventanas.length - 1;
   const verVersion = (i) => {
     version = Math.max(0, Math.min(ventanas.length - 1, i));
-    ventanas.forEach(([ventana, numero], n) => {
-      ventana.hidden = n !== version;
-      numero.setAttribute("aria-pressed", n === version);
-    });
+    ventanas.forEach(([ventana], n) => { ventana.hidden = n !== version; });
     $("anterior").disabled = version === 0;
     $("posterior").disabled = version === ventanas.length - 1;
-    centrar($("tira"), ventanas[version][1]);
+    marcar($("tira"), ventanas.map(([, numero]) => numero), version);
   };
   $("anterior").onclick = () => verVersion(version - 1);
   $("posterior").onclick = () => verVersion(version + 1);

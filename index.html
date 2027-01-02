@@ -20,7 +20,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tower Engine", "alternateName": "Tower Engine ARPG", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "inLanguage": "es", "url": "https://lukita772.github.io/TowerEngine-Web/", "description": "Motor y editor de mapas para crear juegos ARPG (rol de acción) con vista isométrica: combate, ítems, monstruos, mapas procedurales y multijugador.", "image": "https://lukita772.github.io/TowerEngine-Web/img/portada.webp"}</script>
-<meta name="claude:search" content="Sitio de presentación de Tower Engine, un motor para juegos de rol de acción isométricos. Muestra qué permite hacer el motor, personajes animados, galería de capturas, notas de versiones y guía. Estética gótica de piedra oscura, marcos dorados y rojo sangre.">
+<meta name="claude:search" content="Sitio de presentación de Tower Engine, un motor para juegos de rol de acción isométricos. Muestra qué permite hacer el motor, personajes animados, galería de capturas, notas de versiones y preguntas frecuentes. Estética gótica de piedra oscura, marcos dorados y rojo sangre.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icono.png">
 <link rel="preload" as="image" href="img/portada.webp">
@@ -31,7 +31,7 @@
 <header>
   <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="34" height="34">Tower Engine</a>
   <nav aria-label="Secciones">
-    <a href="#motor" data-en="Engine">Motor</a><a href="#combate" data-en="Combat">Combate</a><a href="#galeria" data-en="Gallery">Galería</a><a href="#versiones" data-en="Versions">Versiones</a><a href="#guia" data-en="Guide">Guía</a><a href="#preguntas" data-en="FAQ">Preguntas</a><a href="#apoyar" data-en="Support">Apoyar</a>
+    <a href="#motor" data-en="Engine">Motor</a><a href="#combate" data-en="Combat">Combate</a><a href="#galeria" data-en="Gallery">Galería</a><a href="#versiones" data-en="Versions">Versiones</a><a href="#preguntas" data-en="FAQ">Preguntas</a><a href="#apoyar" data-en="Support">Apoyar</a>
   </nav>
   <div id="idioma" role="group" aria-label="Idioma / Language"><a href="./" lang="es" hreflang="es" title="Español">ES</a><a href="en/" lang="en" hreflang="en" title="English">EN</a></div>
   <div id="experiencia" aria-hidden="true"><i></i></div>
@@ -164,8 +164,13 @@
 <section id="personajes">
   <div class="ancho">
     <h2 data-en="Animated characters">Personajes animados</h2>
-    <p data-en="Each character is a sprite sheet: the engine animates it, turns it and draws its shadow. Characters use eight directions, and the hero adds another eight in between. These are included as samples, and yours load the same way. Tap one to turn it.">Cada personaje es una hoja de imágenes: el motor la anima, la gira y le dibuja la sombra. Usan ocho direcciones, y el héroe suma otras ocho intermedias. Estos vienen de muestra, y los tuyos se cargan igual. Tocá uno para girarlo.</p>
-    <div id="fila"></div>
+    <p data-en="Each character is a sprite sheet: the engine animates it, turns it and draws its shadow. Characters use eight directions, and the hero adds another eight in between. These are included as samples, and yours load the same way. Tap the character to turn it.">Cada personaje es una hoja de imágenes: el motor la anima, la gira y le dibuja la sombra. Usan ocho direcciones, y el héroe suma otras ocho intermedias. Estos vienen de muestra, y los tuyos se cargan igual. Tocá al personaje para girarlo.</p>
+    <div class="pasar">
+      <button class="boton flecha" id="personajeAnterior" type="button">◀</button>
+      <div class="tira" id="fila"></div>
+      <button class="boton flecha" id="personajePosterior" type="button">▶</button>
+    </div>
+    <div id="personaje"><button type="button"></button><p><b aria-live="polite"></b><span></span></p></div>
   </div>
 </section>
 
@@ -193,31 +198,6 @@
   </div>
 </section>
 
-<section id="guia">
-  <div class="ancho">
-    <div>
-      <h2 data-en="Guide and documents">Guía y documentos</h2>
-      <p data-en="The basic guide shows how to create a map from scratch, play it, edit the database and add your own assets. The documents are in Spanish for now.">La guía básica enseña a crear un mapa desde cero, jugarlo, editar la base de datos y sumar recursos propios.</p>
-      <p data-en="Tower Engine is still in development and can’t be downloaded yet.">Tower Engine sigue en desarrollo y todavía no se puede descargar.</p>
-      <div class="botones"><a class="boton vivo" href="documentos/TowerEngine-0.4-Guia-basica.pdf" data-en="Basic guide (PDF, Spanish)">Guía básica (PDF)</a><a class="boton" href="documentos/TowerEngine-0.4-Notas-de-la-version.pdf" data-en="0.4 notes (PDF, Spanish)">Notas de la 0.4 (PDF)</a></div>
-    </div>
-    <table>
-      <caption data-en="Controls when playing a map">Controles al probar un mapa</caption>
-      <tbody>
-        <tr><th scope="row" data-en="Click">Clic</th><td data-en="Walk, talk, attack or pick up">Caminar, hablar, atacar o levantar</td></tr>
-        <tr><th scope="row" data-en="Shift + click">Shift + clic</th><td data-en="Shoot without moving">Disparar sin moverse</td></tr>
-        <tr><th scope="row" data-en="Right click">Clic derecho</th><td data-en="In the backpack, equip or drink">En la mochila, equipar o beber</td></tr>
-        <tr><th scope="row" data-en="1 and 2">1 y 2</th><td data-en="Health and mana potion">Poción de vida y de maná</td></tr>
-        <tr><th scope="row">I</th><td data-en="Inventory">Inventario</td></tr>
-        <tr><th scope="row">C</th><td data-en="Hero">Héroe</td></tr>
-        <tr><th scope="row">M</th><td data-en="Sound">Sonido</td></tr>
-        <tr><th scope="row">Esc</th><td data-en="Menu">Menú</td></tr>
-        <tr><th scope="row">F11</th><td data-en="Full screen">Pantalla completa</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
 <section id="preguntas">
   <div class="ancho">
     <h2 data-en="Frequently asked questions">Preguntas frecuentes</h2>
@@ -235,7 +215,7 @@
     </details>
     <details>
       <summary data-en="What language is it in?">¿En qué idioma está?</summary>
-      <p data-en="The program and its guide are in Spanish.">El programa y su guía están en español.</p>
+      <p data-en="The program is in Spanish.">El programa está en español.</p>
     </details>
     <details>
       <summary data-en="Can I use my own art and sounds?">¿Puedo usar mis propios dibujos y sonidos?</summary>

@@ -29,7 +29,7 @@ Las preguntas están en `index.html`, en la sección `preguntas`: cada una es un
 
 - **Versión nueva:** en `contenido.js`, agregá un bloque arriba de todo en `VERSIONES`. La página la suma sola a la tira de versiones y abre en ella.
 - **Imagen nueva en la galería:** guardá en `img/` dos archivos, `nombre.webp` (1280 px de ancho o más) y `nombre_mini.webp` (640 x 360), y sumá una línea en `GALERIA`.
-- **Documentos:** los PDF van en `documentos/`. Al cambiarlos, actualizá sus enlaces en `index.html`.
+- **Documentos:** los PDF están en `documentos/`. La página ya no los enlaza, pero la wiki sí: no los borres sin cambiar ese enlace.
 - **Sin descargas por ahora:** el instalador no va en este repositorio, porque todo lo que se sube queda público, también en el historial.
 
 Después, en GitHub Desktop: "Commit" y "Push origin". La página se actualiza en unos minutos.
