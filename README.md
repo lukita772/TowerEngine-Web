@@ -18,7 +18,7 @@ La página principal está en español, y la inglesa en `en/`, que toma todo de 
 ## Google
 
 - El título y la descripción que muestra Google están al principio de `index.html` y de `en/index.html`.
-- La línea `google-site-verification` no se borra: demuestra que el sitio es tuyo.
+- El archivo `google4bf468338205ec45.html` no se borra ni se cambia: le demuestra a Google que el sitio es tuyo.
 - Si la página se muda a un dominio propio, reemplazá `https://lukita772.github.io/TowerEngine-Web/` por la dirección nueva en `index.html`, `en/index.html` y `sitemap.xml`.
 
 ## Cómo actualizarla
