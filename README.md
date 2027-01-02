@@ -17,7 +17,7 @@ La primera vez, la página se abre en español si el navegador está en español
 
 ## Cómo actualizarla
 
-- **Versión nueva:** en `contenido.js`, agregá un bloque arriba de todo en `VERSIONES`.
+- **Versión nueva:** en `contenido.js`, agregá un bloque arriba de todo en `VERSIONES`. La página la suma sola a la tira de versiones y abre en ella.
 - **Imagen nueva en la galería:** guardá en `img/` dos archivos, `nombre.webp` (1280 px de ancho o más) y `nombre_mini.webp` (640 x 360), y sumá una línea en `GALERIA`.
 - **Documentos:** los PDF van en `documentos/`. Al cambiarlos, actualizá sus enlaces en `index.html`.
 - **Sin descargas por ahora:** el instalador no va en este repositorio, porque todo lo que se sube queda público, también en el historial.

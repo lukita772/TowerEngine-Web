@@ -66,17 +66,45 @@
     if (e.key === "ArrowRight") mostrar(actual + 1);
   };
 
-  // Versiones
-  for (const v of VERSIONES) {
+  // Versiones: se ve una por vez, y la tira va de la más vieja a la más nueva.
+  const ventanas = [];
+  for (const v of [...VERSIONES].reverse()) {
     const ventana = crear("article");
-    ventana.append(traducir(crear("h3"), v.nombre), traducir(crear("p", "", "fecha"), v.fecha));
+    const grupos = crear("div", "", "grupos");
     for (const [titulo, notas] of v.grupos) {
+      const grupo = crear("section");
       const lista = crear("ul");
       lista.append(...notas.map((n) => traducir(crear("li"), n)));
-      ventana.append(traducir(crear("h4"), titulo), lista);
+      grupo.append(traducir(crear("h4"), titulo), lista);
+      grupos.append(grupo);
     }
+    ventana.append(traducir(crear("h3"), v.nombre), traducir(crear("p", "", "fecha"), v.fecha), grupos);
     $("notas").append(ventana);
+
+    const numero = crear("button", [v.nombre].flat()[0].replace(/^\D+/, ""), "boton");
+    numero.type = "button";
+    traducir(numero, v.nombre, "title");
+    const lugar = ventanas.push([ventana, numero]) - 1;
+    numero.onclick = () => verVersion(lugar);
+    $("tira").append(numero);
   }
+  let version = ventanas.length - 1;
+  const verVersion = (i) => {
+    version = Math.max(0, Math.min(ventanas.length - 1, i));
+    ventanas.forEach(([ventana, numero], n) => {
+      ventana.hidden = n !== version;
+      numero.setAttribute("aria-pressed", n === version);
+    });
+    $("anterior").disabled = version === 0;
+    $("posterior").disabled = version === ventanas.length - 1;
+    const elegido = ventanas[version][1];
+    $("tira").scrollLeft = elegido.offsetLeft - ($("tira").clientWidth - elegido.offsetWidth) / 2;
+  };
+  $("anterior").onclick = () => verVersion(version - 1);
+  $("posterior").onclick = () => verVersion(version + 1);
+  traducir($("anterior"), ["Versión anterior", "Previous version"], "ariaLabel");
+  traducir($("posterior"), ["Versión siguiente", "Next version"], "ariaLabel");
+  verVersion(version);
 
   // La barra de experiencia se llena a medida que se baja por la página.
   const barra = document.querySelector("#experiencia i");

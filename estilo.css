@@ -83,12 +83,20 @@ figure{margin:0}
 #visor p{margin:12px 0;font-size:19px}
 #visor div{display:flex;flex-wrap:wrap;gap:8px}#cerrar{margin-left:auto}
 
-/* Cada version es una ventana del juego */
-#notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px;margin-top:44px}
+/* Cada version es una ventana del juego, y se ve una por vez */
+#pasar{display:flex;justify-content:center;gap:8px;margin-top:28px}
+#pasar .boton{min-width:48px;justify-content:center;padding-inline:16px}
+#pasar .boton:disabled{opacity:.35;cursor:default;background:#363534}
+#pasar [aria-pressed=true]{background:var(--bronce);color:#fff6dc}
+#anterior,#posterior{font-family:sans-serif}
+#tira{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px}
+#notas{max-width:1000px;margin:50px auto 0}
+.grupos{columns:2;column-gap:clamp(28px,4vw,56px)}
+.grupos section{break-inside:avoid;padding:0 0 14px!important}
 #notas article{position:relative;border:44px solid transparent;border-image:url(img/marco_ventana.png) 72 / 60px round;background:var(--fondo) url(img/fondo.png);background-clip:border-box;padding:26px 4px 0}
 #notas h3{position:absolute;left:50%;top:-36px;translate:-50% 0;width:300px;max-width:100%;height:56px;display:grid;place-items:center;font-size:21px;background:url(img/marco_titulo.png) center/100% 100%}
 #notas .fecha{text-align:center;color:var(--apagado);margin-inline:auto}
-#notas h4{font:19px Cripta,serif;color:var(--hielo);margin:18px 0 6px}
+#notas h4{font:19px Cripta,serif;color:var(--hielo);margin:0 0 6px}
 #notas li{font-size:17px;line-height:1.45}
 
 #guia{background:var(--sangre)}
@@ -120,7 +128,7 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
   #inicio::after{background:linear-gradient(0deg,#0d0c0d,#0d0c0de0 38%,#0d0c0d00 72%)}
   #inicio>img{height:78%;object-position:67% 50%}
   #inicio p{margin:10px 0 18px}
-  #notas article{border-width:30px;border-image-width:44px}
+  #notas article{border-width:30px;border-image-width:44px}.grupos{columns:1}#pasar,#tira{gap:6px}#pasar .boton{min-width:44px;padding-inline:11px}
 }
 @media(max-width:520px){#fotos{gap:8px}#fotos button{border-width:6px;border-image-width:7px}#cerrar{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fila i{animation:none}}
