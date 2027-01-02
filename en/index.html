@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Página en inglés. El contenido sale solo de ../index.html: los textos se cambian allá, en data-en. -->
+<base href="../">
+<title>Tower Engine: an engine for making isometric ARPGs</title>
+<meta name="description" content="Engine and map editor for making isometric action RPGs (ARPGs): combat, items, monsters, procedural maps and multiplayer.">
+<link rel="canonical" href="https://lukita772.github.io/TowerEngine-Web/en/">
+<link rel="alternate" hreflang="es" href="https://lukita772.github.io/TowerEngine-Web/">
+<link rel="alternate" hreflang="en" href="https://lukita772.github.io/TowerEngine-Web/en/">
+<link rel="alternate" hreflang="x-default" href="https://lukita772.github.io/TowerEngine-Web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tower Engine">
+<meta property="og:title" content="Tower Engine: an engine for making isometric ARPGs">
+<meta property="og:description" content="Engine and map editor for making isometric action RPGs (ARPGs): combat, items, monsters, procedural maps and multiplayer.">
+<meta property="og:url" content="https://lukita772.github.io/TowerEngine-Web/en/">
+<meta property="og:image" content="https://lukita772.github.io/TowerEngine-Web/img/portada.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="818">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tower Engine", "alternateName": "Tower Engine ARPG", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "inLanguage": "en", "url": "https://lukita772.github.io/TowerEngine-Web/en/", "description": "Engine and map editor for making isometric action RPGs (ARPGs): combat, items, monsters, procedural maps and multiplayer.", "image": "https://lukita772.github.io/TowerEngine-Web/img/portada.webp"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" as="image" href="img/portada.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<section id="inicio">
+  <img src="img/portada.webp" alt="The Skeleton King, with a red cape and two crystal swords, facing the hero in a ruined courtyard">
+  <div>
+    <h1>Tower Engine</h1>
+    <p>An engine for making isometric action RPGs (ARPGs).</p>
+  </div>
+</section>
+</main>
+<script>
+  fetch("index.html").then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((texto) => {
+    const pagina = new DOMParser().parseFromString(texto, "text/html");
+    const guiones = [...pagina.querySelectorAll("body script[src]")].map((s) => s.getAttribute("src"));
+    pagina.querySelectorAll("body script").forEach((s) => s.remove());
+    document.body.replaceChildren(...pagina.body.childNodes);
+    for (const src of guiones) {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = false;
+      document.body.append(s);
+    }
+  });
+</script>
+</body>
+</html>

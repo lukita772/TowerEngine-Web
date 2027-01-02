@@ -13,7 +13,13 @@ La página tiene los dos idiomas. Al cambiar un texto en español, cambiá tambi
 - En `index.html`, el inglés va en `data-en` (o `data-en-alt`, para la descripción de una imagen).
 - En `contenido.js`, cada texto va dos veces: `["en español", "in English"]`.
 
-La primera vez, la página se abre en español si el navegador está en español y en inglés si no. Para compartirla en un idioma, agregá `?lang=es` o `?lang=en` a la dirección.
+La página principal está en español, y la inglesa en `en/`, que toma todo de `index.html`.
+
+## Google
+
+- El título y la descripción que muestra Google están al principio de `index.html` y de `en/index.html`.
+- La línea `google-site-verification` no se borra: demuestra que el sitio es tuyo.
+- Si la página se muda a un dominio propio, reemplazá `https://lukita772.github.io/TowerEngine-Web/` por la dirección nueva en `index.html`, `en/index.html` y `sitemap.xml`.
 
 ## Cómo actualizarla
 

@@ -7,11 +7,10 @@
     return e;
   };
 
-  // Idioma: manda el enlace (?lang=en), después lo último que eligió la persona y, si no, el idioma del navegador.
+  // Idioma: cada uno tiene su dirección, la página principal en español y en/ en inglés, para que Google muestre las dos.
   // El español es el texto de la página. El inglés está al lado, en data-en y data-en-alt, y en contenido.js.
-  const guardado = () => { try { return localStorage.getItem("idioma"); } catch { return null; } };
-  const valido = (i) => (i === "es" || i === "en" ? i : null);
-  let idioma = valido(new URLSearchParams(location.search).get("lang")) || valido(guardado()) || (/^es\b/i.test(navigator.language) ? "es" : "en");
+  const idioma = document.documentElement.lang === "en" ? "en" : "es";
+  if (idioma === "es" && new URLSearchParams(location.search).get("lang") === "en") location.replace("en/" + location.hash);
   const t = (par) => (Array.isArray(par) ? par[idioma === "en" ? 1 : 0] || par[0] : par);
   const alCambiar = [];
   const traducir = (e, par, campo = "textContent") => { alCambiar.push(() => { e[campo] = t(par); }); return e; };
@@ -118,21 +117,25 @@
   addEventListener("scroll", avanzar, { passive: true });
   addEventListener("resize", avanzar);
 
-  // Botones de idioma
-  const botones = document.querySelectorAll("#idioma button");
-  const aplicar = () => {
-    document.documentElement.lang = idioma;
-    for (const cambio of alCambiar) cambio();
-    for (const b of botones) b.setAttribute("aria-pressed", b.lang === idioma);
-    avanzar();
-  };
-  for (const b of botones) b.onclick = () => {
-    idioma = b.lang;
-    try { localStorage.setItem("idioma", idioma); } catch {}
-    const enlace = new URL(location.href);
-    enlace.searchParams.set("lang", idioma);
-    try { history.replaceState(null, "", enlace); } catch {}
-    aplicar();
-  };
-  aplicar();
+  for (const cambio of alCambiar) cambio();
+
+  // Al cambiar de idioma se sigue en la misma sección.
+  for (const a of document.querySelectorAll("#idioma a")) {
+    if (a.lang === idioma) a.setAttribute("aria-current", "page");
+    a.addEventListener("click", () => {
+      const seccion = document.querySelector("nav a.aqui");
+      a.href = a.getAttribute("href").split("#")[0] + (seccion ? seccion.hash : "");
+    });
+  }
+
+  // En en/ los enlaces a una sección no tienen que salir de la página.
+  if (document.querySelector("base")) document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (location.hash === a.hash) document.querySelector(a.hash).scrollIntoView();
+    else location.hash = a.hash;
+  });
+  if (location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+  avanzar();
 }

@@ -24,10 +24,9 @@ nav a:hover,.boton:hover{background:#504d47}
 nav a.aqui,.boton.vivo{background:var(--bronce);color:#fff6dc}
 .boton{font-size:17px;padding-inline:22px;min-height:48px}
 #idioma{display:flex;flex:none;border:1px solid var(--borde);box-shadow:0 0 0 1px #080809}
-#idioma button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:42px;font:15px/1 Cripta,Cinzel,serif;color:var(--texto);background:#363534}
-#idioma button:hover{background:#504d47}
-#idioma button[aria-pressed=true]{background:var(--bronce);color:#fff6dc}
-#idioma button:focus-visible{outline:2px solid var(--vainilla);outline-offset:2px}
+#idioma a{text-decoration:none;display:grid;place-items:center;min-width:44px;min-height:42px;font:15px/1 Cripta,Cinzel,serif;color:var(--texto);background:#363534}
+#idioma a:hover{background:#504d47}
+#idioma a[aria-current]{background:var(--bronce);color:#fff6dc}
 #experiencia{position:absolute;inset:auto 0 0;height:5px;background:#0c0b0b;border-top:1px solid #3a3834}
 #experiencia i{display:block;height:100%;background:#c9a24c;transform-origin:0 0;transform:scaleX(0)}
 
