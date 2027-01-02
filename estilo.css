@@ -146,3 +146,4 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
 }
 @media(max-width:520px){#personaje{--alto:220}#fotos button{width:80px;height:48px}#foto button{border-width:8px;border-image-width:8px}#cerrar{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#personaje i{animation:none}}
+@media(max-width:380px){.marca{font-size:16px;gap:7px}}

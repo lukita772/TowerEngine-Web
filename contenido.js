@@ -7,7 +7,7 @@
 const VERSIONES = [
   {
     nombre: ["Versión 0.4", "Version 0.4"],
-    fecha: ["30 de diciembre de 2026. El programa pasa a llamarse Tower Engine.", "December 30, 2026. The program is now called Tower Engine."],
+    fecha: ["30 de diciembre de 2026. El programa pasa a llamarse Tower Arpg Engine.", "December 30, 2026. The program is now called Tower Arpg Engine."],
     grupos: [
       [["Mapas", "Maps"], [
         ["Clima con intensidad, brillo, respawn, música y tamaño propios de cada mapa.", "Each map has its own weather and intensity, brightness, respawn, music and size."],
