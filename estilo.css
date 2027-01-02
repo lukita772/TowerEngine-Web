@@ -17,12 +17,17 @@ section:not(#inicio){padding-block:clamp(52px,7vw,96px)}
 
 /* Barra de arriba, como la del editor */
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px 12px;background:var(--fondo) url(img/fondo.png);box-shadow:0 2px 14px #000}
-.marca{display:flex;align-items:center;gap:10px;font:22px "Cripta Titulo",serif;color:var(--vainilla);text-decoration:none}
+.marca{margin-right:auto;display:flex;align-items:center;gap:10px;font:22px "Cripta Titulo",serif;color:var(--vainilla);text-decoration:none}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav a,.boton{font:15px/1 Cripta,Cinzel,serif;color:var(--texto);text-decoration:none;background:#363534;border:1px solid var(--borde);box-shadow:inset 0 1px #fff6dc2e,0 0 0 1px #080809;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;flex:none;cursor:pointer}
 nav a:hover,.boton:hover{background:#504d47}
 nav a.aqui,.boton.vivo{background:var(--bronce);color:#fff6dc}
 .boton{font-size:17px;padding-inline:22px;min-height:48px}
+#idioma{display:flex;flex:none;border:1px solid var(--borde);box-shadow:0 0 0 1px #080809}
+#idioma button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:42px;font:15px/1 Cripta,Cinzel,serif;color:var(--texto);background:#363534}
+#idioma button:hover{background:#504d47}
+#idioma button[aria-pressed=true]{background:var(--bronce);color:#fff6dc}
+#idioma button:focus-visible{outline:2px solid var(--vainilla);outline-offset:2px}
 #experiencia{position:absolute;inset:auto 0 0;height:5px;background:#0c0b0b;border-top:1px solid #3a3834}
 #experiencia i{display:block;height:100%;background:#c9a24c;transform-origin:0 0;transform:scaleX(0)}
 
@@ -101,15 +106,17 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
   #fila{--z:1.15;justify-content:space-evenly}
   #fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:760px){
-  header{flex-wrap:wrap;padding-inline:14px;gap:6px}.marca{font-size:20px}
-  html{scroll-padding-top:122px}
+@media(max-width:920px){
+  header{flex-wrap:wrap;padding-inline:14px;gap:6px}nav{order:1}.marca{font-size:20px}
+  html{scroll-padding-top:126px}
   nav{width:100%}nav a{padding-inline:12px}
+}
+@media(max-width:760px){
   .par,.vuelta{grid-template-columns:minmax(0,1fr)}.vuelta>div{order:0}
   .tiras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiras figure{height:56vw}.tiras figure:nth-child(3){border-left:0}.tiras figure:nth-child(n+3){border-top:1px solid var(--bronce)}
   .golpes{gap:8px}.golpes .casilla{border-width:8px;border-image-width:8px}
-  #inicio{align-items:flex-end;padding-bottom:28px;height:calc(100svh - 110px)}
+  #inicio{align-items:flex-end;padding-bottom:28px;height:calc(100svh - 114px)}
   #inicio::after{background:linear-gradient(0deg,#0d0c0d,#0d0c0de0 38%,#0d0c0d00 72%)}
   #inicio>img{height:78%;object-position:67% 50%}
   #inicio p{margin:10px 0 18px}

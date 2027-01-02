@@ -15,66 +15,67 @@
 <header>
   <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="34" height="34">Tower Engine</a>
   <nav aria-label="Secciones">
-    <a href="#motor">Motor</a><a href="#combate">Combate</a><a href="#galeria">Galería</a><a href="#versiones">Versiones</a><a href="#guia">Guía</a><a href="#apoyar">Apoyar</a>
+    <a href="#motor" data-en="Engine">Motor</a><a href="#combate" data-en="Combat">Combate</a><a href="#galeria" data-en="Gallery">Galería</a><a href="#versiones" data-en="Versions">Versiones</a><a href="#guia" data-en="Guide">Guía</a><a href="#apoyar" data-en="Support">Apoyar</a>
   </nav>
+  <div id="idioma" role="group" aria-label="Idioma / Language"><button type="button" lang="es" title="Español">ES</button><button type="button" lang="en" title="English">EN</button></div>
   <div id="experiencia" aria-hidden="true"><i></i></div>
 </header>
 
 <main>
 <section id="inicio">
-  <img src="img/portada.webp" alt="El Rey esqueleto, con capa roja y dos espadas de cristal, frente al héroe en un patio en ruinas">
+  <img src="img/portada.webp" alt="El Rey esqueleto, con capa roja y dos espadas de cristal, frente al héroe en un patio en ruinas" data-en-alt="The Skeleton King, with a red cape and two crystal swords, facing the hero in a ruined courtyard">
   <div>
     <h1>Tower Engine</h1>
-    <p>Un motor para crear juegos de rol de acción con vista isométrica.</p>
-    <div class="botones"><a class="boton vivo" href="#motor">Explorar</a><a class="boton" href="#galeria">Ver la galería</a></div>
+    <p data-en="An engine for making isometric action RPGs.">Un motor para crear juegos de rol de acción con vista isométrica.</p>
+    <div class="botones"><a class="boton vivo" href="#motor" data-en="Explore">Explorar</a><a class="boton" href="#galeria" data-en="See the gallery">Ver la galería</a></div>
   </div>
 </section>
 
 <section id="motor" class="piedra">
   <div class="par ancho">
     <div>
-      <h2>Crea un mapa y pruebalo</h2>
-      <p>Inserta suelos, fauna, casas y cualquier otro elemento de mapa disponible</p>
+      <h2 data-en="Build a map and play it">Crea un mapa y pruebalo</h2>
+      <p data-en="Place floors, wildlife, houses and any other map element available">Inserta suelos, fauna, casas y cualquier otro elemento de mapa disponible</p>
       <ul>
-        <li>Paleta con pestañas y buscador, y deshacer</li>
-        <li>Piezas para armar una vez y repetir en cualquier mapa</li>
-        <li>Diálogos, comercio y rutinas para cada personaje</li>
+        <li data-en="Palette with tabs and search, plus undo">Paleta con pestañas y buscador, y deshacer</li>
+        <li data-en="Prefabs you build once and reuse on any map">Piezas para armar una vez y repetir en cualquier mapa</li>
+        <li data-en="Dialogue, trading and routines for every character">Diálogos, comercio y rutinas para cada personaje</li>
       </ul>
     </div>
-    <img class="casilla" src="img/editor.webp" alt="El editor con un campamento a medio armar y las casillas bloqueadas en rojo" width="1440" height="810" loading="lazy">
+    <img class="casilla" src="img/editor.webp" alt="El editor con un campamento a medio armar y las casillas bloqueadas en rojo" data-en-alt="The editor with a half-built camp and blocked tiles in red" width="1440" height="810" loading="lazy">
   </div>
 </section>
 
 <section id="reglas">
   <div class="ancho">
-    <h2>Reglas de juego editables</h2>
-    <p>La base de datos del editor guarda los números de tu juego. Los cambiás en una ventana, sin programar, y valen para todos los mapas. El motor trae valores de muestra y siempre podés volver a ellos.</p>
+    <h2 data-en="Editable game rules">Reglas de juego editables</h2>
+    <p data-en="The editor’s database holds the numbers behind your game. You change them in a window, with no coding, and they apply to every map. The engine comes with sample values, and you can always go back to them.">La base de datos del editor guarda los números de tu juego. Los cambiás en una ventana, sin programar, y valen para todos los mapas. El motor trae valores de muestra y siempre podés volver a ellos.</p>
     <div class="tres">
       <article>
-        <img class="casilla" src="img/base_de_datos.webp" alt="La solapa Monstruos, con la ficha de una raza" width="1130" height="636" loading="lazy">
-        <h3>Monstruos</h3>
+        <img class="casilla" src="img/base_de_datos.webp" alt="La solapa Monstruos, con la ficha de una raza" data-en-alt="The Monsters tab, showing a race" width="1130" height="636" loading="lazy">
+        <h3 data-en="Monsters">Monstruos</h3>
         <ul>
-          <li>Razas, con sus atributos y cuánto crecen por nivel</li>
-          <li>Rangos, con su color, su fuerza y su botín</li>
-          <li>Tipos propios: resistencias, auras, lacayos y tinte</li>
+          <li data-en="Races, with their attributes and growth per level">Razas, con sus atributos y cuánto crecen por nivel</li>
+          <li data-en="Ranks, with their color, strength and loot">Rangos, con su color, su fuerza y su botín</li>
+          <li data-en="Your own types: resistances, auras, minions and tint">Tipos propios: resistencias, auras, lacayos y tinte</li>
         </ul>
       </article>
       <article>
-        <img class="casilla" src="img/tiers.webp" alt="La solapa Ítems, con la ficha de un tier de armas" width="1152" height="648" loading="lazy">
-        <h3>Ítems</h3>
+        <img class="casilla" src="img/tiers.webp" alt="La solapa Ítems, con la ficha de un tier de armas" data-en-alt="The Items tab, showing a weapon tier" width="1152" height="648" loading="lazy">
+        <h3 data-en="Items">Ítems</h3>
         <ul>
-          <li>Tipos de arma, de escudo y de vestimenta, con sus requisitos</li>
-          <li>Rarezas, tiers y calidad, y qué mejora cada uno</li>
-          <li>Únicos con efecto especial, y quién los suelta</li>
+          <li data-en="Weapon, shield and clothing types, with their requirements">Tipos de arma, de escudo y de vestimenta, con sus requisitos</li>
+          <li data-en="Rarity, tiers and quality, and what each one improves">Rarezas, tiers y calidad, y qué mejora cada uno</li>
+          <li data-en="Uniques with a special effect, and who drops them">Únicos con efecto especial, y quién los suelta</li>
         </ul>
       </article>
       <article>
-        <img class="casilla" src="img/npcs.webp" alt="La solapa NPCs, con la ficha de un guardia" width="1130" height="636" loading="lazy">
+        <img class="casilla" src="img/npcs.webp" alt="La solapa NPCs, con la ficha de un guardia" data-en-alt="The NPCs tab, showing a guard" width="1130" height="636" loading="lazy">
         <h3>NPCs</h3>
         <ul>
-          <li>Si pasean, hasta dónde y a quién miran</li>
-          <li>Qué venden, a qué precios y cada cuánto renuevan</li>
-          <li>Si curan, y si defienden un puesto</li>
+          <li data-en="Whether they wander, how far, and who they look at">Si pasean, hasta dónde y a quién miran</li>
+          <li data-en="What they sell, at what price and how often they restock">Qué venden, a qué precios y cada cuánto renuevan</li>
+          <li data-en="Whether they heal, and whether they guard a post">Si curan, y si defienden un puesto</li>
         </ul>
       </article>
     </div>
@@ -84,84 +85,84 @@
 <section class="piedra">
   <div class="par ancho vuelta">
     <div>
-      <h2>Edita dibujos y sonidos</h2>
-      <p>Un paquete es una carpeta con tus recursos. El motor crea las plantillas, los carga sin cerrar el programa y, si un archivo está mal, dice cuál es y cómo se corrige.</p>
+      <h2 data-en="Edit art and sounds">Edita dibujos y sonidos</h2>
+      <p data-en="A pack is a folder with your assets. The engine creates the templates, loads your files without closing the program and, if one is wrong, tells you which and how to fix it.">Un paquete es una carpeta con tus recursos. El motor crea las plantillas, los carga sin cerrar el programa y, si un archivo está mal, dice cuál es y cómo se corrige.</p>
       <ul>
-        <li>Pisos, objetos, personajes, monstruos, ítems y sonidos</li>
-        <li>Una sola imagen alcanza para empezar</li>
-        <li>Trae un paquete de ejemplo: es el de la captura</li>
+        <li data-en="Floors, objects, characters, monsters, items and sounds">Pisos, objetos, personajes, monstruos, ítems y sonidos</li>
+        <li data-en="A single image is enough to get started">Una sola imagen alcanza para empezar</li>
+        <li data-en="Includes a sample pack: the one in the screenshot">Trae un paquete de ejemplo: es el de la captura</li>
       </ul>
     </div>
-    <img class="casilla" src="img/bosque_helado.webp" alt="Un bosque nevado hecho con un paquete de recursos" width="1280" height="720" loading="lazy">
+    <img class="casilla" src="img/bosque_helado.webp" alt="Un bosque nevado hecho con un paquete de recursos" data-en-alt="A snowy forest made with an asset pack" width="1280" height="720" loading="lazy">
   </div>
 </section>
 
 <section id="mundos">
   <div class="ancho">
-    <h2>Generacion de mapas estatico procedural</h2>
-    <p>Elegís el entorno, cuánta naturaleza y cuántos monstruos, y el motor arma un mapa distinto cada vez. Las regiones los unen entre sí, y una caverna, una torre o un portal pueden ser la puerta. Cada mapa tiene su clima, su brillo, su música y, si querés, monstruos que vuelven a aparecer.</p>
+    <h2 data-en="Static and procedural map generation">Generacion de mapas estatico procedural</h2>
+    <p data-en="Choose the environment, how much nature and how many monsters, and the engine builds a different map every time. Regions link maps together, and a cave, a tower or a portal can be the way in. Each map has its own weather, brightness and music and, if you want, monsters that respawn.">Elegís el entorno, cuánta naturaleza y cuántos monstruos, y el motor arma un mapa distinto cada vez. Las regiones los unen entre sí, y una caverna, una torre o un portal pueden ser la puerta. Cada mapa tiene su clima, su brillo, su música y, si querés, monstruos que vuelven a aparecer.</p>
   </div>
   <div class="tiras">
-    <figure><img src="img/desierto.webp" alt="Palmeras y un oasis entre la arena" loading="lazy"><figcaption>Desierto</figcaption></figure>
-    <figure><img src="img/bosque.webp" alt="Árboles secos y maleza" loading="lazy"><figcaption>Bosque</figcaption></figure>
-    <figure><img src="img/selva.webp" alt="Agua, helechos y plantas de hojas anchas" loading="lazy"><figcaption>Selva</figcaption></figure>
-    <figure><img src="img/calabozo.webp" alt="Pasillos de piedra con antorchas" loading="lazy"><figcaption>Calabozo</figcaption></figure>
+    <figure><img src="img/desierto.webp" alt="Palmeras y un oasis entre la arena" data-en-alt="Palm trees and an oasis in the sand" loading="lazy"><figcaption data-en="Desert">Desierto</figcaption></figure>
+    <figure><img src="img/bosque.webp" alt="Árboles secos y maleza" data-en-alt="Bare trees and undergrowth" loading="lazy"><figcaption data-en="Forest">Bosque</figcaption></figure>
+    <figure><img src="img/selva.webp" alt="Agua, helechos y plantas de hojas anchas" data-en-alt="Water, ferns and broad-leaved plants" loading="lazy"><figcaption data-en="Jungle">Selva</figcaption></figure>
+    <figure><img src="img/calabozo.webp" alt="Pasillos de piedra con antorchas" data-en-alt="Stone corridors with torches" loading="lazy"><figcaption data-en="Dungeon">Calabozo</figcaption></figure>
   </div>
 </section>
 
 <section id="combate" class="piedra">
   <div class="ancho">
-    <h2>Un sistema de combate listo para usar</h2>
-    <p>Pelea cuerpo a cuerpo y a distancia. El daño puede ser físico, de fuego, de hielo o de rayo, y cada uno tiene su color, su destello y su sonido. Los elementos también pueden congelar, electrificar o hacer sangrar.</p>
+    <h2 data-en="A combat system ready to use">Un sistema de combate listo para usar</h2>
+    <p data-en="Melee and ranged fighting. Damage can be physical, fire, ice or lightning, each with its own color, flash and sound. Attacks can also freeze, electrify or cause bleeding.">Pelea cuerpo a cuerpo y a distancia. El daño puede ser físico, de fuego, de hielo o de rayo, y cada uno tiene su color, su destello y su sonido. Los elementos también pueden congelar, electrificar o hacer sangrar.</p>
     <div class="golpes">
-      <figure><img class="casilla" src="img/golpe_fuego.webp" alt="Un golpe de fuego, con el número en rojo" width="430" height="280" loading="lazy"><figcaption class="fuego">Fuego</figcaption></figure>
-      <figure><img class="casilla" src="img/golpe_hielo.webp" alt="Un golpe de hielo, con el número en azul" width="430" height="280" loading="lazy"><figcaption class="hielo">Hielo</figcaption></figure>
-      <figure><img class="casilla" src="img/golpe_rayo.webp" alt="Un golpe de rayo, con el número en amarillo" width="430" height="280" loading="lazy"><figcaption class="rayo">Rayo</figcaption></figure>
+      <figure><img class="casilla" src="img/golpe_fuego.webp" alt="Un golpe de fuego, con el número en rojo" data-en-alt="A fire hit, with its number in red" width="430" height="280" loading="lazy"><figcaption class="fuego" data-en="Fire">Fuego</figcaption></figure>
+      <figure><img class="casilla" src="img/golpe_hielo.webp" alt="Un golpe de hielo, con el número en azul" data-en-alt="An ice hit, with its number in blue" width="430" height="280" loading="lazy"><figcaption class="hielo" data-en="Ice">Hielo</figcaption></figure>
+      <figure><img class="casilla" src="img/golpe_rayo.webp" alt="Un golpe de rayo, con el número en amarillo" data-en-alt="A lightning hit, with its number in yellow" width="430" height="280" loading="lazy"><figcaption class="rayo" data-en="Lightning">Rayo</figcaption></figure>
     </div>
   </div>
   <div class="par ancho vuelta">
     <div>
-      <h2>El equipo se ve puesto</h2>
-      <p>Cada prenda y cada arma es una capa que se dibuja sobre el cuerpo en todas las animaciones. Sumar un ítem no obliga a rehacer al héroe.</p>
+      <h2 data-en="Gear shows on the character">El equipo se ve puesto</h2>
+      <p data-en="Every piece of clothing and every weapon is a layer drawn over the body in all animations. Adding an item doesn’t mean redoing the hero.">Cada prenda y cada arma es una capa que se dibuja sobre el cuerpo en todas las animaciones. Sumar un ítem no obliga a rehacer al héroe.</p>
       <ul>
-        <li>Inventario por casilleros, ranuras de equipo y alijo</li>
-        <li>Atributos, niveles y puntos para repartir</li>
-        <li>Comercio y reparación con los NPC</li>
+        <li data-en="Grid inventory, equipment slots and a stash">Inventario por casilleros, ranuras de equipo y alijo</li>
+        <li data-en="Attributes, levels and points to spend">Atributos, niveles y puntos para repartir</li>
+        <li data-en="Trading and repairs with NPCs">Comercio y reparación con los NPC</li>
       </ul>
     </div>
-    <img class="casilla" src="img/inventario.webp" alt="Las ventanas de Héroe e Inventario abiertas sobre el juego" width="1440" height="810" loading="lazy">
+    <img class="casilla" src="img/inventario.webp" alt="Las ventanas de Héroe e Inventario abiertas sobre el juego" data-en-alt="The Hero and Inventory windows open over the game" width="1440" height="810" loading="lazy">
   </div>
   <div class="par ancho">
     <div>
-      <h2>Multijugador incluido</h2>
-      <p>Hasta cuatro personas en la misma partida. Una la crea y las demás entran con su dirección, por red local o por internet. El mapa les llega por la red y todas viajan juntas de una región a otra.</p>
+      <h2 data-en="Multiplayer included">Multijugador incluido</h2>
+      <p data-en="Up to four people in the same game. One hosts and the others join with the host’s address, over a local network or the internet. The map is sent over the network, and everyone travels together from region to region.">Hasta cuatro personas en la misma partida. Una la crea y las demás entran con su dirección, por red local o por internet. El mapa les llega por la red y todas viajan juntas de una región a otra.</p>
       <ul>
-        <li>La computadora que crea la partida decide todo lo que pasa</li>
-        <li>Quien se desconecta puede volver y recuperar a su héroe</li>
+        <li data-en="The host computer decides everything that happens">La computadora que crea la partida decide todo lo que pasa</li>
+        <li data-en="Anyone who disconnects can come back and recover their hero">Quien se desconecta puede volver y recuperar a su héroe</li>
       </ul>
     </div>
-    <img class="casilla" src="img/dos_jugadores.webp" alt="Una partida con dos héroes en el mismo mapa" width="1280" height="720" loading="lazy">
+    <img class="casilla" src="img/dos_jugadores.webp" alt="Una partida con dos héroes en el mismo mapa" data-en-alt="A game with two heroes on the same map" width="1280" height="720" loading="lazy">
   </div>
 </section>
 
 <section id="personajes">
   <div class="ancho">
-    <h2>Personajes animados</h2>
-    <p>Cada personaje es una hoja de imágenes: el motor la anima, la gira y le dibuja la sombra. Usan ocho direcciones, y el héroe suma otras ocho intermedias. Estos vienen de muestra, y los tuyos se cargan igual. Tocá uno para girarlo.</p>
+    <h2 data-en="Animated characters">Personajes animados</h2>
+    <p data-en="Each character is a sprite sheet: the engine animates it, turns it and draws its shadow. Characters use eight directions, and the hero adds another eight in between. These are included as samples, and yours load the same way. Tap one to turn it.">Cada personaje es una hoja de imágenes: el motor la anima, la gira y le dibuja la sombra. Usan ocho direcciones, y el héroe suma otras ocho intermedias. Estos vienen de muestra, y los tuyos se cargan igual. Tocá uno para girarlo.</p>
     <div id="fila"></div>
   </div>
 </section>
 
 <section id="galeria" class="piedra">
   <div class="ancho">
-    <h2>Galería</h2>
+    <h2 data-en="Gallery">Galería</h2>
     <div id="fotos"></div>
   </div>
 </section>
 
 <section id="versiones">
   <div class="ancho">
-    <h2>Versiones y notas de actualización</h2>
+    <h2 data-en="Versions and release notes">Versiones y notas de actualización</h2>
     <div id="notas"></div>
   </div>
 </section>
@@ -169,23 +170,23 @@
 <section id="guia">
   <div class="ancho">
     <div>
-      <h2>Guía y documentos</h2>
-      <p>La guía básica enseña a crear un mapa desde cero, jugarlo, editar la base de datos y sumar recursos propios.</p>
-      <p>Tower Engine sigue en desarrollo y todavía no se puede descargar.</p>
-      <div class="botones"><a class="boton vivo" href="documentos/TowerEngine-0.4-Guia-basica.pdf">Guía básica (PDF)</a><a class="boton" href="documentos/TowerEngine-0.4-Notas-de-la-version.pdf">Notas de la 0.4 (PDF)</a></div>
+      <h2 data-en="Guide and documents">Guía y documentos</h2>
+      <p data-en="The basic guide shows how to create a map from scratch, play it, edit the database and add your own assets. The documents are in Spanish for now.">La guía básica enseña a crear un mapa desde cero, jugarlo, editar la base de datos y sumar recursos propios.</p>
+      <p data-en="Tower Engine is still in development and can’t be downloaded yet.">Tower Engine sigue en desarrollo y todavía no se puede descargar.</p>
+      <div class="botones"><a class="boton vivo" href="documentos/TowerEngine-0.4-Guia-basica.pdf" data-en="Basic guide (PDF, Spanish)">Guía básica (PDF)</a><a class="boton" href="documentos/TowerEngine-0.4-Notas-de-la-version.pdf" data-en="0.4 notes (PDF, Spanish)">Notas de la 0.4 (PDF)</a></div>
     </div>
     <table>
-      <caption>Controles al probar un mapa</caption>
+      <caption data-en="Controls when playing a map">Controles al probar un mapa</caption>
       <tbody>
-        <tr><th scope="row">Clic</th><td>Caminar, hablar, atacar o levantar</td></tr>
-        <tr><th scope="row">Shift + clic</th><td>Disparar sin moverse</td></tr>
-        <tr><th scope="row">Clic derecho</th><td>En la mochila, equipar o beber</td></tr>
-        <tr><th scope="row">1 y 2</th><td>Poción de vida y de maná</td></tr>
-        <tr><th scope="row">I</th><td>Inventario</td></tr>
-        <tr><th scope="row">C</th><td>Héroe</td></tr>
-        <tr><th scope="row">M</th><td>Sonido</td></tr>
-        <tr><th scope="row">Esc</th><td>Menú</td></tr>
-        <tr><th scope="row">F11</th><td>Pantalla completa</td></tr>
+        <tr><th scope="row" data-en="Click">Clic</th><td data-en="Walk, talk, attack or pick up">Caminar, hablar, atacar o levantar</td></tr>
+        <tr><th scope="row" data-en="Shift + click">Shift + clic</th><td data-en="Shoot without moving">Disparar sin moverse</td></tr>
+        <tr><th scope="row" data-en="Right click">Clic derecho</th><td data-en="In the backpack, equip or drink">En la mochila, equipar o beber</td></tr>
+        <tr><th scope="row" data-en="1 and 2">1 y 2</th><td data-en="Health and mana potion">Poción de vida y de maná</td></tr>
+        <tr><th scope="row">I</th><td data-en="Inventory">Inventario</td></tr>
+        <tr><th scope="row">C</th><td data-en="Hero">Héroe</td></tr>
+        <tr><th scope="row">M</th><td data-en="Sound">Sonido</td></tr>
+        <tr><th scope="row">Esc</th><td data-en="Menu">Menú</td></tr>
+        <tr><th scope="row">F11</th><td data-en="Full screen">Pantalla completa</td></tr>
       </tbody>
     </table>
   </div>
@@ -193,22 +194,22 @@
 
 <section id="apoyar" class="piedra">
   <div class="ancho">
-    <h2>Apoyar el desarrollo</h2>
-    <p>Tower Engine es un proyecto independiente. Si te gusta cómo viene, podés invitarme un cafecito: ayuda a seguir desarrollándolo.</p>
-    <p>El aporte es voluntario y no da acceso al motor.</p>
-    <div class="botones"><a class="boton vivo" href="https://cafecito.app/towerengineproject" target="_blank" rel="noopener">Invitame un cafecito</a></div>
+    <h2 data-en="Support development">Apoyar el desarrollo</h2>
+    <p data-en="Tower Engine is an independent project. If you like where it’s going, you can buy me a coffee: it helps keep it in development.">Tower Engine es un proyecto independiente. Si te gusta cómo viene, podés invitarme un cafecito: ayuda a seguir desarrollándolo.</p>
+    <p data-en="Contributions are voluntary and don’t give access to the engine. The coffee page is in Spanish and charges in Argentine pesos.">El aporte es voluntario y no da acceso al motor.</p>
+    <div class="botones"><a class="boton vivo" href="https://cafecito.app/towerengineproject" target="_blank" rel="noopener" data-en="Buy me a coffee">Invitame un cafecito</a></div>
   </div>
 </section>
 </main>
 
 <footer class="piedra"><div class="ancho">
-  <p>Tower Engine está hecho en C++20 con SDL3.</p>
-  <p>La letra Cripta deriva de Cinzel, con <a href="letras/LICENCIA_Cinzel_OFL.txt">licencia SIL OFL</a>. Pasos e impactos: grabaciones CC0 de <a href="https://kenney.nl">Kenney</a>. Lluvia: grabación CC0 de <a href="https://opengameart.org">OpenGameArt</a>.</p>
+  <p data-en="Tower Engine is built in C++20 with SDL3.">Tower Engine está hecho en C++20 con SDL3.</p>
+  <p data-en='The Cripta typeface is derived from Cinzel, under the <a href="letras/LICENCIA_Cinzel_OFL.txt">SIL OFL license</a>. Footsteps and impacts: CC0 recordings by <a href="https://kenney.nl">Kenney</a>. Rain: CC0 recording from <a href="https://opengameart.org">OpenGameArt</a>.'>La letra Cripta deriva de Cinzel, con <a href="letras/LICENCIA_Cinzel_OFL.txt">licencia SIL OFL</a>. Pasos e impactos: grabaciones CC0 de <a href="https://kenney.nl">Kenney</a>. Lluvia: grabación CC0 de <a href="https://opengameart.org">OpenGameArt</a>.</p>
 </div></footer>
 
 <dialog id="visor" aria-label="Captura ampliada">
   <img alt=""><p></p>
-  <div><button class="boton" id="antes" type="button">Anterior</button><button class="boton" id="despues" type="button">Siguiente</button><button class="boton vivo" id="cerrar" type="button">Cerrar</button></div>
+  <div><button class="boton" id="antes" type="button" data-en="Previous">Anterior</button><button class="boton" id="despues" type="button" data-en="Next">Siguiente</button><button class="boton vivo" id="cerrar" type="button" data-en="Close">Cerrar</button></div>
 </dialog>
 <script src="contenido.js"></script>
 <script src="pagina.js"></script>

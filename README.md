@@ -6,6 +6,15 @@ Sitio estático: no hay que compilar nada. GitHub Pages publica esta carpeta tal
 
 La página muestra lo que el motor permite hacer. No van los números de un juego en particular, como la vida, el daño o las resistencias de un monstruo: esos los elige quien usa el motor. Vale también para los PDF.
 
+## Español e inglés
+
+La página tiene los dos idiomas. Al cambiar un texto en español, cambiá también el inglés, que está al lado:
+
+- En `index.html`, el inglés va en `data-en` (o `data-en-alt`, para la descripción de una imagen).
+- En `contenido.js`, cada texto va dos veces: `["en español", "in English"]`.
+
+La primera vez, la página se abre en español si el navegador está en español y en inglés si no. Para compartirla en un idioma, agregá `?lang=es` o `?lang=en` a la dirección.
+
 ## Cómo actualizarla
 
 - **Versión nueva:** en `contenido.js`, agregá un bloque arriba de todo en `VERSIONES`.

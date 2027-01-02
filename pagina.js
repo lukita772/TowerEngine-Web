@@ -7,18 +7,29 @@
     return e;
   };
 
+  // Idioma: manda el enlace (?lang=en), después lo último que eligió la persona y, si no, el idioma del navegador.
+  // El español es el texto de la página. El inglés está al lado, en data-en y data-en-alt, y en contenido.js.
+  const guardado = () => { try { return localStorage.getItem("idioma"); } catch { return null; } };
+  const valido = (i) => (i === "es" || i === "en" ? i : null);
+  let idioma = valido(new URLSearchParams(location.search).get("lang")) || valido(guardado()) || (/^es\b/i.test(navigator.language) ? "es" : "en");
+  const t = (par) => (Array.isArray(par) ? par[idioma === "en" ? 1 : 0] || par[0] : par);
+  const alCambiar = [];
+  const traducir = (e, par, campo = "textContent") => { alCambiar.push(() => { e[campo] = t(par); }); return e; };
+  for (const e of document.querySelectorAll("[data-en]")) traducir(e, [e.innerHTML, e.dataset.en], "innerHTML");
+  for (const e of document.querySelectorAll("[data-en-alt]")) traducir(e, [e.alt, e.dataset.enAlt], "alt");
+
   // Personajes: cada hoja tiene una dirección por fila, y cada clic pasa a la siguiente.
   for (const p of PERSONAJES) {
     const boton = crear("button");
     boton.type = "button";
-    boton.title = "Girar";
+    traducir(boton, ["Girar", "Turn"], "title");
     const dibujo = crear("i");
     dibujo.style.cssText = `--w:${p.ancho}px;width:calc(var(--w)*var(--z));height:calc(${p.alto}px*var(--z));background-image:url(img/e_${p.id}.webp);background-size:800% 800%`;
     let fila = p.mira || 0;
     const girar = () => { dibujo.style.backgroundPositionY = `calc(${-fila * p.alto}px*var(--z))`; };
     girar();
     boton.onclick = () => { fila = (fila + 1) % 8; girar(); };
-    boton.append(dibujo, crear("b", p.nombre));
+    boton.append(dibujo, traducir(crear("b"), p.nombre));
     $("fila").append(boton);
   }
 
@@ -27,19 +38,20 @@
   let actual = 0;
   const mostrar = (i) => {
     actual = (i + GALERIA.length) % GALERIA.length;
-    const [archivo, texto] = GALERIA[actual];
+    const [archivo, ...par] = GALERIA[actual];
+    const texto = t(par);
     const foto = visor.querySelector("img");
     foto.src = `img/${archivo}.webp`;
     foto.alt = texto;
     visor.querySelector("p").textContent = texto;
     if (!visor.open) visor.showModal();
   };
-  GALERIA.forEach(([archivo, texto], i) => {
+  GALERIA.forEach(([archivo, ...par], i) => {
     const boton = crear("button");
     boton.type = "button";
     const foto = crear("img");
     foto.loading = "lazy";
-    foto.alt = texto;
+    traducir(foto, par, "alt");
     foto.src = `img/${archivo}${i < 2 ? "" : "_mini"}.webp`;
     boton.append(foto);
     boton.onclick = () => mostrar(i);
@@ -57,11 +69,11 @@
   // Versiones
   for (const v of VERSIONES) {
     const ventana = crear("article");
-    ventana.append(crear("h3", v.nombre), crear("p", v.fecha, "fecha"));
+    ventana.append(traducir(crear("h3"), v.nombre), traducir(crear("p", "", "fecha"), v.fecha));
     for (const [titulo, notas] of v.grupos) {
       const lista = crear("ul");
-      lista.append(...notas.map((n) => crear("li", n)));
-      ventana.append(crear("h4", titulo), lista);
+      lista.append(...notas.map((n) => traducir(crear("li"), n)));
+      ventana.append(traducir(crear("h4"), titulo), lista);
     }
     $("notas").append(ventana);
   }
@@ -77,5 +89,22 @@
   };
   addEventListener("scroll", avanzar, { passive: true });
   addEventListener("resize", avanzar);
-  avanzar();
+
+  // Botones de idioma
+  const botones = document.querySelectorAll("#idioma button");
+  const aplicar = () => {
+    document.documentElement.lang = idioma;
+    for (const cambio of alCambiar) cambio();
+    for (const b of botones) b.setAttribute("aria-pressed", b.lang === idioma);
+    avanzar();
+  };
+  for (const b of botones) b.onclick = () => {
+    idioma = b.lang;
+    try { localStorage.setItem("idioma", idioma); } catch {}
+    const enlace = new URL(location.href);
+    enlace.searchParams.set("lang", idioma);
+    try { history.replaceState(null, "", enlace); } catch {}
+    aplicar();
+  };
+  aplicar();
 }
