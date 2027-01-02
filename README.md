@@ -15,6 +15,10 @@ La página tiene los dos idiomas. Al cambiar un texto en español, cambiá tambi
 
 La página principal está en español, y la inglesa en `en/`, que toma todo de `index.html`.
 
+## Preguntas frecuentes y wiki
+
+Las preguntas están en `index.html`, en la sección `preguntas`: cada una es un bloque `<details>`. El enlace a la wiki aparece solo cuando la wiki tiene publicada la página `Primer-mapa`.
+
 ## Google
 
 - El título y la descripción que muestra Google están al principio de `index.html` y de `en/index.html`.

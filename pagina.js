@@ -117,6 +117,10 @@
   addEventListener("scroll", avanzar, { passive: true });
   addEventListener("resize", avanzar);
 
+  // El enlace a la wiki aparece solo cuando sus páginas ya están publicadas.
+  fetch("https://raw.githubusercontent.com/wiki/lukita772/TowerEngine-Web/Primer-mapa.md", { method: "HEAD" })
+    .then((r) => { document.getElementById("wiki").hidden = !r.ok; }).catch(() => {});
+
   for (const cambio of alCambiar) cambio();
 
   // Al cambiar de idioma se sigue en la misma sección.

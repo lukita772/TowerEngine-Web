@@ -106,6 +106,16 @@ table{width:100%;border-collapse:collapse;background:var(--negro);border:1px sol
 caption{font:22px "Cripta Titulo",serif;color:var(--vainilla);text-align:left;padding-bottom:10px}
 th,td{text-align:left;padding:9px 16px;border-top:1px solid #3a3834}
 th{font:17px Cripta,serif;color:var(--vainilla);white-space:nowrap;width:1%}
+#preguntas .ancho{max-width:900px}
+details{border-top:1px solid var(--bronce)}
+details:last-of-type{border-bottom:1px solid var(--bronce)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 4px;font:20px/1.25 Cripta,Cinzel,serif;color:var(--vainilla);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;background:var(--bronce);border:1px solid var(--vainilla);rotate:45deg}
+summary:hover,[open]>summary{color:#fff6dc}
+[open]>summary::after{background:var(--vainilla)}
+details p{padding:0 4px 6px}
+#wiki{margin-top:34px}
 footer{padding-block:32px;font-size:16px;color:var(--apagado)}
 
 @media(max-width:1000px){
@@ -113,7 +123,7 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
   #fila{--z:1.15;justify-content:space-evenly}
   #fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:920px){
+@media(max-width:1020px){
   header{flex-wrap:wrap;padding-inline:14px;gap:6px}nav{order:1}.marca{font-size:20px}
   html{scroll-padding-top:126px}
   nav{width:100%}nav a{padding-inline:12px}
