@@ -31,7 +31,7 @@ nav a.aqui,.boton.vivo{background:var(--bronce);color:#fff6dc}
 #experiencia i{display:block;height:100%;background:#c9a24c;transform-origin:0 0;transform:scaleX(0)}
 
 #inicio{position:relative;height:min(calc(100svh - 64px),860px);min-height:520px;display:flex;align-items:center;overflow:hidden}
-#inicio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+#inicio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;filter:brightness(1.4)}
 #inicio::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0c0df0,#0d0c0dc0 32%,#0d0c0d00 60%),linear-gradient(0deg,#0d0c0d,#0d0c0d00 16%)}
 #inicio>div{position:relative;z-index:1;width:min(1240px,100% - 40px);margin-inline:auto}
 .botones{display:flex;flex-wrap:wrap;gap:10px}
@@ -140,7 +140,7 @@ footer{padding-block:32px;font-size:16px;color:var(--apagado)}
   .golpes{gap:8px}.golpes .casilla{border-width:8px;border-image-width:8px}
   #inicio{align-items:flex-end;padding-bottom:28px;height:calc(100svh - 114px)}
   #inicio::after{background:linear-gradient(0deg,#0d0c0d,#0d0c0de0 38%,#0d0c0d00 72%)}
-  #inicio>img{height:78%;object-position:67% 50%}
+  #inicio>img{height:78%;object-position:66% 50%}
   #inicio p{margin:10px 0 18px}
   #notas article{border-width:30px;border-image-width:44px}.grupos{columns:1}.pasar,.tira{gap:6px}.pasar .boton{min-width:44px;padding-inline:11px}
 }
